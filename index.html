@@ -126,6 +126,30 @@
       background-color: var(--primary-dark);
     }
 
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+      border-radius: 6px;
+    }
+
+    .owner-only {
+      display: none;
+    }
+
+    body.owner-mode .owner-only {
+      display: block;
+    }
+
+    body.owner-mode .owner-only-inline {
+      display: inline-flex;
+    }
+
+    .owner-only-inline {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
     /* BODY */
     main {
       max-width: 1100px;
@@ -133,7 +157,92 @@
       padding: 0 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 2.5rem;
+      gap: 2.25rem;
+    }
+
+    /* NEWS & OFFERS TOP SECTION */
+    .offers-banner {
+      background: linear-gradient(120deg, #f0fdfa, #e0f2fe);
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.35rem 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.08);
+    }
+
+    .offers-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .offers-header h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .offer-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .offer-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .offer-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+
+    .offer-desc {
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .offer-actions {
+      display: none;
+      justify-content: flex-end;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    body.owner-mode .offer-actions {
+      display: flex;
+    }
+
+    .owner-panel {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px dashed var(--primary);
+      border-radius: 10px;
     }
 
     .hero {
@@ -173,63 +282,112 @@
       color: var(--primary-dark);
     }
 
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
     .section-subtitle {
       color: var(--muted);
       font-size: 0.92rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
-    /* PHOTO UPLOAD & GALLERY */
-    .upload-box {
-      border: 2px dashed #94a3b8;
-      border-radius: 12px;
-      padding: 1.25rem;
-      text-align: center;
-      background: #f8fafc;
-      margin-bottom: 1.5rem;
+    /* HORIZONTAL AUTO-SCROLLING GALLERY + HOVER ZOOM */
+    .carousel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
-    .upload-box input[type="file"] {
-      margin-top: 0.5rem;
-      font-size: 0.9rem;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    .gallery-track {
+      display: flex;
       gap: 1rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 0.4rem 0.25rem 0.9rem;
+      scrollbar-width: thin;
     }
 
     .photo-card {
+      flex: 0 0 260px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       background: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
     }
 
-    .photo-card img {
+    .photo-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+      z-index: 2;
+    }
+
+    .photo-img-wrap {
       width: 100%;
-      height: 170px;
+      height: 185px;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+
+    .photo-img-wrap img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover .photo-img-wrap img {
+      transform: scale(1.12);
     }
 
     .photo-caption {
-      padding: 0.5rem 0.75rem;
-      font-size: 0.82rem;
-      color: var(--muted);
+      padding: 0.65rem 0.8rem;
+      font-size: 0.85rem;
+      color: #334155;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 0.5rem;
     }
 
     .delete-btn {
-      background: none;
+      background: #fee2e2;
       border: none;
-      color: #dc2626;
-      font-size: 0.8rem;
+      color: #b91c1c;
+      font-size: 0.76rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* FLOATING / BACKGROUND EDITABLE TEXT BOX ON IMAGE CLICK */
+    .photo-note-drawer {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+    }
+
+    .photo-note-drawer.open {
+      display: block;
     }
 
     /* REVIEWS */
@@ -258,7 +416,7 @@
     }
 
     textarea {
-      min-height: 90px;
+      min-height: 85px;
       resize: vertical;
     }
 
@@ -363,8 +521,8 @@
     }
 
     .status-msg {
-      margin-top: 0.75rem;
-      font-size: 0.9rem;
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--primary-dark);
     }
@@ -432,7 +590,27 @@
       border-top: 1px solid #334155;
       font-size: 0.85rem;
       color: #94a3b8;
-      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .owner-toggle-btn {
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .owner-toggle-btn:hover,
+    body.owner-mode .owner-toggle-btn {
+      color: #5eead4;
+      border-color: #5eead4;
     }
   </style>
 </head>
@@ -461,6 +639,40 @@
 
   <!-- BODY -->
   <main>
+    <!-- NEWS & OFFERS SECTION AT TOP -->
+    <section class="offers-banner" id="offers-section" aria-label="News and Offers">
+      <div class="offers-header">
+        <h2>
+          <span class="offer-tag">News &amp; Offers</span>
+          Clinic Announcements &amp; Special Packages
+        </h2>
+        <span style="font-size: 0.85rem; color: var(--primary-dark); font-weight: 600;">
+          Dr. KUMAR AYUSH &bull; Patna
+        </span>
+      </div>
+
+      <div class="offers-grid" id="offersGrid"></div>
+
+      <!-- OWNER ONLY: ADD NEW OFFER -->
+      <div class="owner-only owner-panel">
+        <form id="offerForm">
+          <div class="form-grid" style="margin-bottom: 0.75rem;">
+            <div>
+              <label for="offerTitle">Offer / News Title</label>
+              <input type="text" id="offerTitle" placeholder="e.g., First Consultation Offer" required />
+            </div>
+            <div>
+              <label for="offerDetails">Offer Details</label>
+              <input type="text" id="offerDetails" placeholder="e.g., Discounted assessment & rehab plan this month" required />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit">Add Offer / Update</button>
+          <span class="status-msg" id="offerStatus" style="margin-left: 0.6rem;"></span>
+        </form>
+      </div>
+    </section>
+
+    <!-- HERO -->
     <section class="hero">
       <div>
         <h2>Personalized Physiotherapy Care by Dr. KUMAR AYUSH</h2>
@@ -472,17 +684,45 @@
       <button class="btn btn-primary" type="button" onclick="openBookingModal()">Make a Booking</button>
     </section>
 
-    <!-- CLINIC PHOTO UPLOAD SECTION -->
+    <!-- CLINIC PHOTO GALLERY SECTION (NO CENTRAL UPLOAD BOX FOR VISITORS) -->
     <section class="card-section" id="photos-section">
-      <h2>Clinic Photos</h2>
-      <p class="section-subtitle">Upload photos of The Physio Point to showcase your therapy rooms and equipment.</p>
+      <div class="section-header-row">
+        <h2>Clinic Photos</h2>
+        <div class="owner-only-inline">
+          <label for="photoUpload" class="btn btn-primary btn-sm" style="margin: 0; cursor: pointer;">
+            + Upload Photos
+          </label>
+          <input type="file" id="photoUpload" accept="image/*" multiple style="display: none;" />
+        </div>
+      </div>
+      <p class="section-subtitle">
+        Explore therapy facilities at The Physio Point. Hover over any photo to zoom or click a photo to view or edit its note.
+      </p>
 
-      <div class="upload-box">
-        <label for="photoUpload">Upload Clinic Photos (JPG, PNG, WEBP)</label>
-        <input type="file" id="photoUpload" accept="image/*" multiple />
+      <div class="carousel-toolbar">
+        <span id="scrollStatus">Auto-scroll active (pauses on hover)</span>
+        <div style="display: flex; gap: 0.45rem;">
+          <button class="btn btn-sm" type="button" style="border: 1px solid #cbd5e1;" onclick="scrollGallery(-300)">&larr; Prev</button>
+          <button class="btn btn-sm" type="button" style="border: 1px solid #cbd5e1;" onclick="scrollGallery(300)">Next &rarr;</button>
+          <button class="btn btn-sm" type="button" style="border: 1px solid #cbd5e1;" id="toggleScrollBtn" onclick="toggleAutoScroll()">Pause Auto-Scroll</button>
+        </div>
       </div>
 
-      <div class="gallery-grid" id="galleryGrid"></div>
+      <div class="gallery-track" id="galleryTrack"></div>
+
+      <!-- SMALL EDITABLE TEXT BOX THAT OPENS WHEN AN IMAGE IS CLICKED -->
+      <div class="photo-note-drawer" id="photoNoteDrawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <strong id="selectedPhotoLabel" style="color: var(--primary-dark); font-size: 0.95rem;">Photo Details</strong>
+          <button class="btn btn-sm" type="button" style="border: 1px solid #cbd5e1;" onclick="closePhotoNoteDrawer()">Close</button>
+        </div>
+        <textarea
+          id="photoNoteInput"
+          placeholder="Write or edit caption / details for this clinic photo..."
+          oninput="handlePhotoNoteChange()"
+        ></textarea>
+        <div class="status-msg" id="photoNoteSavedMsg">Click any photo to open its editable text box.</div>
+      </div>
     </section>
 
     <!-- PATIENT REVIEWS SECTION -->
@@ -587,7 +827,10 @@
     </div>
 
     <div class="footer-bottom">
-      &copy; <span id="year"></span> The Physio Point. All rights reserved.
+      <span>&copy; <span id="year"></span> The Physio Point. All rights reserved.</span>
+      <button class="owner-toggle-btn" type="button" id="ownerToggleBtn" onclick="toggleOwnerMode()">
+        Owner Mode: Off
+      </button>
     </div>
   </footer>
 
@@ -600,6 +843,125 @@
     googleFormExternalLink.href = GOOGLE_FORM_EMBED_URL.replace("?embedded=true", "");
 
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    function escapeHTML(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    // OWNER MODE (hides upload/delete/edit controls from visitors)
+    const OWNER_MODE_KEY = "physio_point_owner_mode_v1";
+    let isOwnerMode = localStorage.getItem(OWNER_MODE_KEY) === "true";
+
+    function applyOwnerMode() {
+      document.body.classList.toggle("owner-mode", isOwnerMode);
+      const btn = document.getElementById("ownerToggleBtn");
+      btn.textContent = isOwnerMode ? "Owner Mode: On" : "Owner Mode: Off";
+      const noteInput = document.getElementById("photoNoteInput");
+      if (noteInput) {
+        noteInput.readOnly = !isOwnerMode;
+      }
+      renderOffers();
+      renderPhotos();
+    }
+
+    function toggleOwnerMode() {
+      if (!isOwnerMode) {
+        const entered = prompt("Enter Owner PIN to enable editing, uploading, and deleting:");
+        if (entered === null) return;
+        if (entered.trim() !== "2020") {
+          alert("Incorrect Owner PIN.");
+          return;
+        }
+        isOwnerMode = true;
+      } else {
+        isOwnerMode = false;
+      }
+      localStorage.setItem(OWNER_MODE_KEY, String(isOwnerMode));
+      applyOwnerMode();
+    }
+
+    // NEWS & OFFERS SECTION (stored in localStorage)
+    const OFFERS_STORAGE_KEY = "physio_point_offers_v1";
+    const defaultOffers = [
+      {
+        title: "Orthopedic & Post-Injury Assessment",
+        details: "Personalized evaluation and recovery roadmap with Dr. KUMAR AYUSH at The Physio Point."
+      },
+      {
+        title: "Back, Neck & Joint Pain Relief Care",
+        details: "Targeted physiotherapy sessions for spine mobility, posture correction, and long-term relief."
+      }
+    ];
+
+    function getSavedOffers() {
+      try {
+        const raw = localStorage.getItem(OFFERS_STORAGE_KEY);
+        if (raw === null) return defaultOffers;
+        return JSON.parse(raw);
+      } catch {
+        return defaultOffers;
+      }
+    }
+
+    function saveOffers(offers) {
+      localStorage.setItem(OFFERS_STORAGE_KEY, JSON.stringify(offers));
+    }
+
+    function renderOffers() {
+      const grid = document.getElementById("offersGrid");
+      const offers = getSavedOffers();
+      grid.innerHTML = "";
+
+      if (!offers.length) {
+        grid.innerHTML = '<div class="offer-card"><p class="offer-desc">No special offers announced right now. Call 9771092020 for appointments.</p></div>';
+        return;
+      }
+
+      offers.forEach((offer, idx) => {
+        const card = document.createElement("div");
+        card.className = "offer-card";
+        card.innerHTML = `
+          <div>
+            <div class="offer-title">${escapeHTML(offer.title)}</div>
+            <p class="offer-desc">${escapeHTML(offer.details)}</p>
+          </div>
+          <div class="offer-actions">
+            <button class="delete-btn" type="button" onclick="deleteOffer(${idx})">Delete</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function deleteOffer(idx) {
+      if (!isOwnerMode) return;
+      const offers = getSavedOffers();
+      offers.splice(idx, 1);
+      saveOffers(offers);
+      renderOffers();
+    }
+
+    document.getElementById("offerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!isOwnerMode) return;
+      const title = document.getElementById("offerTitle").value.trim();
+      const details = document.getElementById("offerDetails").value.trim();
+      if (!title || !details) return;
+
+      const offers = getSavedOffers();
+      offers.unshift({ title, details });
+      saveOffers(offers);
+      renderOffers();
+
+      document.getElementById("offerStatus").textContent = "Offer published.";
+      e.target.reset();
+    });
 
     // Booking modal controls
     const bookingModal = document.getElementById("bookingModal");
@@ -615,10 +977,18 @@
       if (e.target === bookingModal) closeBookingModal();
     });
 
-    // Clinic photo upload & gallery (stored in browser localStorage)
+    // CLINIC PHOTOS WITH HORIZONTAL AUTO-SCROLL, HOVER ZOOM & CLICK-TO-EDIT NOTE BOX
     const PHOTO_STORAGE_KEY = "physio_point_photos_v1";
-    const galleryGrid = document.getElementById("galleryGrid");
+    const galleryTrack = document.getElementById("galleryTrack");
     const photoUpload = document.getElementById("photoUpload");
+    const photoNoteDrawer = document.getElementById("photoNoteDrawer");
+    const photoNoteInput = document.getElementById("photoNoteInput");
+    const selectedPhotoLabel = document.getElementById("selectedPhotoLabel");
+    const photoNoteSavedMsg = document.getElementById("photoNoteSavedMsg");
+
+    let selectedPhotoIndex = null;
+    let autoScrollEnabled = true;
+    let isHoveringGallery = false;
 
     function getSavedPhotos() {
       try {
@@ -634,33 +1004,78 @@
 
     function renderPhotos() {
       const photos = getSavedPhotos();
-      galleryGrid.innerHTML = "";
-      if (photos.length === 0) {
-        galleryGrid.innerHTML = '<p style="color: var(--muted); font-size: 0.9rem;">No clinic photos uploaded yet.</p>';
+      galleryTrack.innerHTML = "";
+
+      if (!photos.length) {
+        galleryTrack.innerHTML = '<p style="color: var(--muted); font-size: 0.9rem; padding: 0.5rem 0;">Clinic photos will appear here once uploaded by the clinic owner.</p>';
         return;
       }
+
       photos.forEach((photo, index) => {
         const card = document.createElement("div");
         card.className = "photo-card";
+        card.onclick = () => openPhotoNoteDrawer(index);
+
+        const deleteControl = isOwnerMode
+          ? `<button class="delete-btn" type="button" onclick="event.stopPropagation(); deletePhoto(${index})">Delete</button>`
+          : "";
+
         card.innerHTML = `
-          <img src="${photo.src}" alt="${photo.name}" />
+          <div class="photo-img-wrap">
+            <img src="${photo.src}" alt="${escapeHTML(photo.name)}" />
+          </div>
           <div class="photo-caption">
-            <span>${photo.name}</span>
-            <button class="delete-btn" type="button" onclick="deletePhoto(${index})">Remove</button>
+            <div>
+              <div style="font-weight: 600;">${escapeHTML(photo.note || photo.name)}</div>
+            </div>
+            ${deleteControl}
           </div>
         `;
-        galleryGrid.appendChild(card);
+        galleryTrack.appendChild(card);
       });
     }
 
+    function openPhotoNoteDrawer(index) {
+      const photos = getSavedPhotos();
+      if (!photos[index]) return;
+      selectedPhotoIndex = index;
+      selectedPhotoLabel.textContent = `Photo: ${photos[index].name}`;
+      photoNoteInput.value = photos[index].note || "";
+      photoNoteInput.readOnly = !isOwnerMode;
+      photoNoteSavedMsg.textContent = isOwnerMode
+        ? "Editing in background — changes save automatically."
+        : "Turn on Owner Mode in the footer to edit photo notes.";
+      photoNoteDrawer.classList.add("open");
+    }
+
+    function closePhotoNoteDrawer() {
+      photoNoteDrawer.classList.remove("open");
+      selectedPhotoIndex = null;
+    }
+
+    function handlePhotoNoteChange() {
+      if (!isOwnerMode || selectedPhotoIndex === null) return;
+      const photos = getSavedPhotos();
+      if (!photos[selectedPhotoIndex]) return;
+      photos[selectedPhotoIndex].note = photoNoteInput.value;
+      savePhotos(photos);
+      renderPhotos();
+      photoNoteSavedMsg.textContent = "Saved.";
+    }
+
     function deletePhoto(index) {
+      if (!isOwnerMode) return;
       const photos = getSavedPhotos();
       photos.splice(index, 1);
       savePhotos(photos);
+      if (selectedPhotoIndex === index) {
+        closePhotoNoteDrawer();
+      }
       renderPhotos();
     }
 
     photoUpload.addEventListener("change", (e) => {
+      if (!isOwnerMode) return;
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
 
@@ -668,7 +1083,7 @@
         const reader = new FileReader();
         reader.onload = () => {
           const photos = getSavedPhotos();
-          photos.unshift({ name: file.name, src: reader.result });
+          photos.unshift({ name: file.name, note: file.name, src: reader.result });
           savePhotos(photos);
           renderPhotos();
         };
@@ -676,6 +1091,38 @@
       });
       e.target.value = "";
     });
+
+    function scrollGallery(offset) {
+      galleryTrack.scrollBy({ left: offset, behavior: "smooth" });
+    }
+
+    function toggleAutoScroll() {
+      autoScrollEnabled = !autoScrollEnabled;
+      document.getElementById("toggleScrollBtn").textContent = autoScrollEnabled ? "Pause Auto-Scroll" : "Resume Auto-Scroll";
+      document.getElementById("scrollStatus").textContent = autoScrollEnabled
+        ? "Auto-scroll active (pauses on hover)"
+        : "Auto-scroll paused";
+    }
+
+    galleryTrack.addEventListener("mouseenter", () => {
+      isHoveringGallery = true;
+    });
+
+    galleryTrack.addEventListener("mouseleave", () => {
+      isHoveringGallery = false;
+    });
+
+    // Scroll horizontally every few seconds
+    setInterval(() => {
+      if (!autoScrollEnabled || isHoveringGallery) return;
+      if (galleryTrack.scrollWidth <= galleryTrack.clientWidth + 4) return;
+
+      if (galleryTrack.scrollLeft + galleryTrack.clientWidth >= galleryTrack.scrollWidth - 8) {
+        galleryTrack.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        galleryTrack.scrollBy({ left: 280, behavior: "smooth" });
+      }
+    }, 3500);
 
     // Patient reviews (stored in browser localStorage)
     const REVIEW_STORAGE_KEY = "physio_point_reviews_v1";
@@ -692,16 +1139,6 @@
 
     function saveReviews(reviews) {
       localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(reviews));
-    }
-
-    function escapeHTML(str) {
-      return str.replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[m]));
     }
 
     function renderReviews() {
@@ -743,7 +1180,7 @@
     });
 
     // Initial render
-    renderPhotos();
+    applyOwnerMode();
     renderReviews();
   </script>
 </body>
