@@ -837,6 +837,24 @@
   <script>
     const GOOGLE_FORM_EMBED_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeH3iKVQ4RJT8LFsbG7K02VzlLwzcDVfBg2MYTDXy7rEIcoEw/viewform?embedded=true";
 
+    // AUTOMATIC IMAGE-ONLY FOLDER SCANNER SETTINGS
+    // Set PHOTO_FOLDER_PATH to the exact folder in your GitHub repo (e.g., "clinic photos")
+    // or leave as "" to scan only the repository root folder.
+    const GITHUB_REPO = "thephysiopoint2020/the-physio-point";
+    const GITHUB_BRANCH = "main";
+    const PHOTO_FOLDER_PATH = "clinic-photos";
+    const ALLOWED_IMAGE_EXTENSIONS = new Set([
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".gif",
+      ".avif",
+      ".bmp",
+      ".svg"
+    ]);
+    const AUTO_RESCAN_INTERVAL_MS = 60000;
+
     const googleBookingFrame = document.getElementById("googleBookingFrame");
     const googleFormExternalLink = document.getElementById("googleFormExternalLink");
     googleBookingFrame.src = GOOGLE_FORM_EMBED_URL;
@@ -854,7 +872,7 @@
       }[m]));
     }
 
-    // OWNER MODE (hides upload/delete/edit controls from visitors)
+    // OWNER MODE (PIN: 49431)
     const OWNER_MODE_KEY = "physio_point_owner_mode_v1";
     let isOwnerMode = localStorage.getItem(OWNER_MODE_KEY) === "true";
 
@@ -874,7 +892,7 @@
       if (!isOwnerMode) {
         const entered = prompt("Enter Owner PIN to enable editing, uploading, and deleting:");
         if (entered === null) return;
-        if (entered.trim() !== "2020") {
+        if (entered.trim() !== "49431") {
           alert("Incorrect Owner PIN.");
           return;
         }
@@ -886,7 +904,7 @@
       applyOwnerMode();
     }
 
-    // NEWS & OFFERS SECTION (stored in localStorage)
+    // NEWS & OFFERS SECTION
     const OFFERS_STORAGE_KEY = "physio_point_offers_v1";
     const defaultOffers = [
       {
@@ -977,8 +995,9 @@
       if (e.target === bookingModal) closeBookingModal();
     });
 
-    // CLINIC PHOTOS WITH HORIZONTAL AUTO-SCROLL, HOVER ZOOM & CLICK-TO-EDIT NOTE BOX
+    // AUTOMATIC IMAGE-ONLY FOLDER SCANNER + LOCAL PREVIEW
     const PHOTO_STORAGE_KEY = "physio_point_photos_v1";
+    const HIDDEN_FOLDER_PHOTOS_KEY = "physio_point_hidden_folder_photos_v1";
     const galleryTrack = document.getElementById("galleryTrack");
     const photoUpload = document.getElementById("photoUpload");
     const photoNoteDrawer = document.getElementById("photoNoteDrawer");
@@ -986,11 +1005,15 @@
     const selectedPhotoLabel = document.getElementById("selectedPhotoLabel");
     const photoNoteSavedMsg = document.getElementById("photoNoteSavedMsg");
 
+    let folderDiscoveredPhotos = [];
+    let scanVersionToken = Date.now();
     let selectedPhotoIndex = null;
     let autoScrollEnabled = true;
     let isHoveringGallery = false;
+    let currentRenderedPhotos = [];
+    let isScanningFolder = false;
 
-    function getSavedPhotos() {
+    function getLocalPhotos() {
       try {
         return JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY)) || [];
       } catch {
@@ -998,20 +1021,130 @@
       }
     }
 
-    function savePhotos(photos) {
+    function saveLocalPhotos(photos) {
       localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(photos));
     }
 
+    function getHiddenFolderSrcs() {
+      try {
+        return JSON.parse(localStorage.getItem(HIDDEN_FOLDER_PHOTOS_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHiddenFolderSrcs(srcs) {
+      localStorage.setItem(HIDDEN_FOLDER_PHOTOS_KEY, JSON.stringify(srcs));
+    }
+
+    function hasImageExtension(fileName) {
+      const lower = String(fileName || "").toLowerCase().trim();
+      const dotIndex = lower.lastIndexOf(".");
+      if (dotIndex <= 0) return false;
+      const ext = lower.slice(dotIndex);
+      return ALLOWED_IMAGE_EXTENSIONS.has(ext);
+    }
+
+    function buildEncodedRelativePath(folderPath, fileName) {
+      const cleanFolder = String(folderPath || "").replace(/^\/+|\/+$/g, "");
+      const parts = [];
+      if (cleanFolder) {
+        for (const seg of cleanFolder.split("/")) {
+          if (seg) parts.push(encodeURIComponent(seg));
+        }
+      }
+      parts.push(encodeURIComponent(fileName));
+      return parts.join("/");
+    }
+
+    async function loadPhotosFromFolder() {
+      if (!GITHUB_REPO || window.location.protocol === "file:" || isScanningFolder) return;
+      isScanningFolder = true;
+
+      const cleanFolder = String(PHOTO_FOLDER_PATH || "").replace(/^\/+|\/+$/g, "");
+      const encodedFolderPath = cleanFolder
+        ? cleanFolder.split("/").filter(Boolean).map(encodeURIComponent).join("/")
+        : "";
+      const apiBase = encodedFolderPath
+        ? `https://api.github.com/repos/${GITHUB_REPO}/contents/${encodedFolderPath}`
+        : `https://api.github.com/repos/${GITHUB_REPO}/contents`;
+      const apiUrl = `${apiBase}?ref=${encodeURIComponent(GITHUB_BRANCH)}&_=${Date.now()}`;
+
+      try {
+        const res = await fetch(apiUrl, { cache: "no-store" });
+        if (!res.ok) return;
+        const items = await res.json();
+        if (!Array.isArray(items)) return;
+
+        // Strictly pick only files (never subdirectories or non-image formats)
+        const imageItems = items
+          .filter((item) => item && item.type === "file" && hasImageExtension(item.name))
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+
+        scanVersionToken = Date.now();
+        folderDiscoveredPhotos = imageItems.map((item) => {
+          const relativePath = buildEncodedRelativePath(cleanFolder, item.name);
+          const displayTitle = item.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ").trim() || item.name;
+          return {
+            name: item.name,
+            note: displayTitle,
+            src: `${relativePath}?v=${scanVersionToken}`,
+            rawSrc: relativePath,
+            isFolderPhoto: true
+          };
+        });
+
+        renderPhotos();
+      } catch {
+        // Keep current list on transient network errors
+      } finally {
+        isScanningFolder = false;
+      }
+    }
+
+    function getCombinedPhotos() {
+      const localPhotos = getLocalPhotos();
+      const hiddenFolder = new Set(getHiddenFolderSrcs());
+      const localByRawSrc = new Map(localPhotos.map((p) => [p.rawSrc || p.src, p]));
+
+      const merged = [];
+      folderDiscoveredPhotos.forEach((fPhoto) => {
+        if (hiddenFolder.has(fPhoto.rawSrc)) return;
+        const override = localByRawSrc.get(fPhoto.rawSrc);
+        if (override) {
+          merged.push({
+            ...fPhoto,
+            note: override.note,
+            src: `${fPhoto.rawSrc}?v=${scanVersionToken}`,
+            isFolderPhoto: true
+          });
+        } else {
+          merged.push(fPhoto);
+        }
+      });
+
+      localPhotos.forEach((loc) => {
+        const key = loc.rawSrc || loc.src;
+        const alreadyInFolder = folderDiscoveredPhotos.some((f) => f.rawSrc === key);
+        if (!alreadyInFolder) {
+          merged.push({ ...loc, isFolderPhoto: false });
+        }
+      });
+
+      return merged;
+    }
+
     function renderPhotos() {
-      const photos = getSavedPhotos();
+      currentRenderedPhotos = getCombinedPhotos();
       galleryTrack.innerHTML = "";
 
-      if (!photos.length) {
-        galleryTrack.innerHTML = '<p style="color: var(--muted); font-size: 0.9rem; padding: 0.5rem 0;">Clinic photos will appear here once uploaded by the clinic owner.</p>';
+      if (!currentRenderedPhotos.length) {
+        const folderLabel = PHOTO_FOLDER_PATH ? `folder "${PHOTO_FOLDER_PATH}"` : "repository root";
+        galleryTrack.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem; padding: 0.5rem 0;">No image files found in ${escapeHTML(folderLabel)} yet.</p>`;
         return;
       }
 
-      photos.forEach((photo, index) => {
+      currentRenderedPhotos.forEach((photo, index) => {
         const card = document.createElement("div");
         card.className = "photo-card";
         card.onclick = () => openPhotoNoteDrawer(index);
@@ -1022,7 +1155,7 @@
 
         card.innerHTML = `
           <div class="photo-img-wrap">
-            <img src="${photo.src}" alt="${escapeHTML(photo.name)}" />
+            <img src="${escapeHTML(photo.src)}" alt="${escapeHTML(photo.name)}" />
           </div>
           <div class="photo-caption">
             <div>
@@ -1036,11 +1169,11 @@
     }
 
     function openPhotoNoteDrawer(index) {
-      const photos = getSavedPhotos();
-      if (!photos[index]) return;
+      const photo = currentRenderedPhotos[index];
+      if (!photo) return;
       selectedPhotoIndex = index;
-      selectedPhotoLabel.textContent = `Photo: ${photos[index].name}`;
-      photoNoteInput.value = photos[index].note || "";
+      selectedPhotoLabel.textContent = `Photo: ${photo.name}`;
+      photoNoteInput.value = photo.note || "";
       photoNoteInput.readOnly = !isOwnerMode;
       photoNoteSavedMsg.textContent = isOwnerMode
         ? "Editing in background — changes save automatically."
@@ -1055,19 +1188,45 @@
 
     function handlePhotoNoteChange() {
       if (!isOwnerMode || selectedPhotoIndex === null) return;
-      const photos = getSavedPhotos();
-      if (!photos[selectedPhotoIndex]) return;
-      photos[selectedPhotoIndex].note = photoNoteInput.value;
-      savePhotos(photos);
+      const target = currentRenderedPhotos[selectedPhotoIndex];
+      if (!target) return;
+
+      const key = target.rawSrc || target.src;
+      const localPhotos = getLocalPhotos();
+      const existingIdx = localPhotos.findIndex((p) => (p.rawSrc || p.src) === key);
+      const updatedEntry = {
+        name: target.name,
+        note: photoNoteInput.value,
+        src: target.src,
+        rawSrc: key
+      };
+
+      if (existingIdx >= 0) {
+        localPhotos[existingIdx] = { ...localPhotos[existingIdx], note: photoNoteInput.value };
+      } else {
+        localPhotos.unshift(updatedEntry);
+      }
+
+      saveLocalPhotos(localPhotos);
       renderPhotos();
       photoNoteSavedMsg.textContent = "Saved.";
     }
 
     function deletePhoto(index) {
       if (!isOwnerMode) return;
-      const photos = getSavedPhotos();
-      photos.splice(index, 1);
-      savePhotos(photos);
+      const target = currentRenderedPhotos[index];
+      if (!target) return;
+
+      const key = target.rawSrc || target.src;
+      const localPhotos = getLocalPhotos().filter((p) => (p.rawSrc || p.src) !== key);
+      saveLocalPhotos(localPhotos);
+
+      if (target.isFolderPhoto && target.rawSrc) {
+        const hidden = new Set(getHiddenFolderSrcs());
+        hidden.add(target.rawSrc);
+        saveHiddenFolderSrcs(Array.from(hidden));
+      }
+
       if (selectedPhotoIndex === index) {
         closePhotoNoteDrawer();
       }
@@ -1076,15 +1235,15 @@
 
     photoUpload.addEventListener("change", (e) => {
       if (!isOwnerMode) return;
-      const files = Array.from(e.target.files || []);
+      const files = Array.from(e.target.files || []).filter((f) => hasImageExtension(f.name));
       if (!files.length) return;
 
       files.forEach((file) => {
         const reader = new FileReader();
         reader.onload = () => {
-          const photos = getSavedPhotos();
-          photos.unshift({ name: file.name, note: file.name, src: reader.result });
-          savePhotos(photos);
+          const localPhotos = getLocalPhotos();
+          localPhotos.unshift({ name: file.name, note: file.name, src: reader.result });
+          saveLocalPhotos(localPhotos);
           renderPhotos();
         };
         reader.readAsDataURL(file);
@@ -1112,7 +1271,6 @@
       isHoveringGallery = false;
     });
 
-    // Scroll horizontally every few seconds
     setInterval(() => {
       if (!autoScrollEnabled || isHoveringGallery) return;
       if (galleryTrack.scrollWidth <= galleryTrack.clientWidth + 4) return;
@@ -1123,6 +1281,21 @@
         galleryTrack.scrollBy({ left: 280, behavior: "smooth" });
       }
     }, 3500);
+
+    // Re-scan folder automatically when tab becomes active or on a periodic interval
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        loadPhotosFromFolder();
+      }
+    });
+    window.addEventListener("focus", () => {
+      loadPhotosFromFolder();
+    });
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        loadPhotosFromFolder();
+      }
+    }, AUTO_RESCAN_INTERVAL_MS);
 
     // Patient reviews (stored in browser localStorage)
     const REVIEW_STORAGE_KEY = "physio_point_reviews_v1";
@@ -1182,6 +1355,7 @@
     // Initial render
     applyOwnerMode();
     renderReviews();
+    loadPhotosFromFolder();
   </script>
 </body>
 </html>
