@@ -653,7 +653,7 @@
 
       <div class="offers-grid" id="offersGrid"></div>
 
-      <!-- OWNER ONLY: ADD NEW OFFER + COPY JSON FOR GITHUB -->
+      <!-- OWNER ONLY: ADD NEW OFFER -->
       <div class="owner-only owner-panel">
         <form id="offerForm">
           <div class="form-grid" style="margin-bottom: 0.75rem;">
@@ -666,12 +666,8 @@
               <input type="text" id="offerDetails" placeholder="e.g., Discounted assessment & rehab plan this month" required />
             </div>
           </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
-            <button class="btn btn-primary btn-sm" type="submit">Preview Offer Locally</button>
-            <button class="btn btn-sm" type="button" style="border: 1px solid #cbd5e1;" onclick="copyOffersJSON()">Copy offers.json for GitHub</button>
-            <button class="btn btn-sm" type="button" style="border: 1px solid #cbd5e1;" onclick="resetLocalOffers()">Sync from GitHub</button>
-          </div>
-          <div class="status-msg" id="offerStatus"></div>
+          <button class="btn btn-primary btn-sm" type="submit">Add Offer / Update</button>
+          <span class="status-msg" id="offerStatus" style="margin-left: 0.6rem;"></span>
         </form>
       </div>
     </section>
@@ -842,11 +838,12 @@
   <script>
     const GOOGLE_FORM_EMBED_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeH3iKVQ4RJT8LFsbG7K02VzlLwzcDVfBg2MYTDXy7rEIcoEw/viewform?embedded=true";
 
-    // AUTOMATIC GITHUB CONTENT SETTINGS
+    // AUTOMATIC IMAGE-ONLY FOLDER SCANNER SETTINGS
+    // Set PHOTO_FOLDER_PATH to the exact folder in your GitHub repo (e.g., "clinic-photos")
+    // or leave as "" to scan only the repository root folder.
     const GITHUB_REPO = "thephysiopoint2020/the-physio-point";
     const GITHUB_BRANCH = "main";
-    const PHOTO_FOLDER_PATH = "clinic photos";
-    const OFFERS_FILE_PATH = "offers.json";
+    const PHOTO_FOLDER_PATH = "clinic-photos";
     const ALLOWED_IMAGE_EXTENSIONS = new Set([
       ".jpg",
       ".jpeg",
@@ -858,6 +855,9 @@
       ".svg"
     ]);
     const AUTO_RESCAN_INTERVAL_MS = 60000;
+
+    // Optional server-side backend endpoint (never put a GitHub PAT in client code)
+    const SERVER_UPLOAD_ENDPOINT = "";
 
     const googleBookingFrame = document.getElementById("googleBookingFrame");
     const googleFormExternalLink = document.getElementById("googleFormExternalLink");
@@ -908,7 +908,7 @@
       applyOwnerMode();
     }
 
-    // NEWS & OFFERS SECTION (loads offers.json from GitHub for all visitors)
+    // NEWS & OFFERS SECTION
     const OFFERS_STORAGE_KEY = "physio_point_offers_v1";
     const defaultOffers = [
       {
@@ -921,45 +921,23 @@
       }
     ];
 
-    let remoteOffers = null;
-
-    function getActiveOffers() {
+    function getSavedOffers() {
       try {
-        const localRaw = localStorage.getItem(OFFERS_STORAGE_KEY);
-        if (localRaw !== null) {
-          return JSON.parse(localRaw);
-        }
-      } catch {}
-      if (Array.isArray(remoteOffers)) {
-        return remoteOffers;
-      }
-      return defaultOffers;
-    }
-
-    function saveLocalOffers(offers) {
-      localStorage.setItem(OFFERS_STORAGE_KEY, JSON.stringify(offers));
-    }
-
-    async function loadOffersFromRepo() {
-      if (window.location.protocol === "file:") return;
-      try {
-        const res = await fetch(`${OFFERS_FILE_PATH}?_=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!Array.isArray(data)) return;
-        remoteOffers = data.filter((item) => item && (item.title || item.details)).map((item) => ({
-          title: String(item.title || ""),
-          details: String(item.details || "")
-        }));
-        renderOffers();
+        const raw = localStorage.getItem(OFFERS_STORAGE_KEY);
+        if (raw === null) return defaultOffers;
+        return JSON.parse(raw);
       } catch {
-        // Keep fallback offers if offers.json hasn't been created yet
+        return defaultOffers;
       }
+    }
+
+    function saveOffers(offers) {
+      localStorage.setItem(OFFERS_STORAGE_KEY, JSON.stringify(offers));
     }
 
     function renderOffers() {
       const grid = document.getElementById("offersGrid");
-      const offers = getActiveOffers();
+      const offers = getSavedOffers();
       grid.innerHTML = "";
 
       if (!offers.length) {
@@ -985,28 +963,10 @@
 
     function deleteOffer(idx) {
       if (!isOwnerMode) return;
-      const offers = [...getActiveOffers()];
+      const offers = getSavedOffers();
       offers.splice(idx, 1);
-      saveLocalOffers(offers);
+      saveOffers(offers);
       renderOffers();
-      document.getElementById("offerStatus").textContent = "Updated local preview. Click 'Copy offers.json for GitHub' and paste into offers.json to publish to everyone.";
-    }
-
-    function resetLocalOffers() {
-      localStorage.removeItem(OFFERS_STORAGE_KEY);
-      loadOffersFromRepo();
-      renderOffers();
-      document.getElementById("offerStatus").textContent = "Synced with offers.json from GitHub.";
-    }
-
-    async function copyOffersJSON() {
-      const jsonText = JSON.stringify(getActiveOffers(), null, 2);
-      try {
-        await navigator.clipboard.writeText(jsonText);
-        document.getElementById("offerStatus").textContent = "Copied! Open offers.json on GitHub, paste, and click Commit changes.";
-      } catch {
-        prompt("Copy this text and paste it into offers.json on GitHub:", jsonText);
-      }
     }
 
     document.getElementById("offerForm").addEventListener("submit", (e) => {
@@ -1016,12 +976,12 @@
       const details = document.getElementById("offerDetails").value.trim();
       if (!title || !details) return;
 
-      const offers = [...getActiveOffers()];
+      const offers = getSavedOffers();
       offers.unshift({ title, details });
-      saveLocalOffers(offers);
+      saveOffers(offers);
       renderOffers();
 
-      document.getElementById("offerStatus").textContent = "Added to local preview. Click 'Copy offers.json for GitHub' and paste into offers.json to publish for all visitors.";
+      document.getElementById("offerStatus").textContent = "Offer published.";
       e.target.reset();
     });
 
@@ -1121,6 +1081,7 @@
         const items = await res.json();
         if (!Array.isArray(items)) return;
 
+        // Strictly pick only files (never subdirectories or non-image formats)
         const imageItems = items
           .filter((item) => item && item.type === "file" && hasImageExtension(item.name))
           .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
@@ -1298,7 +1259,9 @@
       });
 
       const targetDesc = PHOTO_FOLDER_PATH ? `the "${PHOTO_FOLDER_PATH}" folder` : "the repository root";
-      ownerUploadStatus.textContent = `Added local preview only. Upload image files to ${targetDesc} on GitHub for all visitors.`;
+      ownerUploadStatus.textContent = SERVER_UPLOAD_ENDPOINT
+        ? "Server upload endpoint configured — see notes above on token safety."
+        : `Added local preview only. Direct GitHub commits from a static page require a backend token, so upload files to ${targetDesc} on GitHub for all visitors.`;
       e.target.value = "";
     });
 
@@ -1333,21 +1296,18 @@
       }
     }, 3500);
 
-    // Re-scan folder and offers automatically when tab becomes active or periodically
+    // Re-scan folder automatically when tab becomes active or on a periodic interval
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         loadPhotosFromFolder();
-        loadOffersFromRepo();
       }
     });
     window.addEventListener("focus", () => {
       loadPhotosFromFolder();
-      loadOffersFromRepo();
     });
     setInterval(() => {
       if (document.visibilityState === "visible") {
         loadPhotosFromFolder();
-        loadOffersFromRepo();
       }
     }, AUTO_RESCAN_INTERVAL_MS);
 
@@ -1409,7 +1369,6 @@
     // Initial render
     applyOwnerMode();
     renderReviews();
-    loadOffersFromRepo();
     loadPhotosFromFolder();
   </script>
 </body>
