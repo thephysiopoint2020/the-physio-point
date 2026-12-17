@@ -17,6 +17,8 @@
       --card: #ffffff;
       --border: #e2e8f0;
       --footer-bg: #0f172a;
+      --star-fill: #f59e0b;
+      --star-empty: #cbd5e1;
     }
 
     * {
@@ -103,7 +105,7 @@
     .btn {
       background-color: #ffffff;
       color: var(--primary-dark);
-      border: none;
+      border: 1px solid #cbd5e1;
       padding: 0.65rem 1.15rem;
       border-radius: 8px;
       font-weight: 700;
@@ -120,6 +122,7 @@
     .btn-primary {
       background-color: var(--primary);
       color: #ffffff;
+      border-color: var(--primary);
     }
 
     .btn-primary:hover {
@@ -130,24 +133,6 @@
       padding: 0.4rem 0.75rem;
       font-size: 0.82rem;
       border-radius: 6px;
-    }
-
-    .owner-only {
-      display: none;
-    }
-
-    body.owner-mode .owner-only {
-      display: block;
-    }
-
-    body.owner-mode .owner-only-inline {
-      display: inline-flex;
-    }
-
-    .owner-only-inline {
-      display: none;
-      align-items: center;
-      gap: 0.4rem;
     }
 
     /* BODY */
@@ -224,25 +209,6 @@
     .offer-desc {
       font-size: 0.9rem;
       color: #334155;
-    }
-
-    .offer-actions {
-      display: none;
-      justify-content: flex-end;
-      gap: 0.4rem;
-      margin-top: 0.25rem;
-    }
-
-    body.owner-mode .offer-actions {
-      display: flex;
-    }
-
-    .owner-panel {
-      margin-top: 1rem;
-      padding: 1rem;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px dashed var(--primary);
-      border-radius: 10px;
     }
 
     .hero {
@@ -326,7 +292,6 @@
       background: #ffffff;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
-      cursor: pointer;
     }
 
     .photo-card:hover {
@@ -358,39 +323,150 @@
       padding: 0.65rem 0.8rem;
       font-size: 0.85rem;
       color: #334155;
+      font-weight: 600;
+    }
+
+    /* CLINIC VIDEOS & REELS SECTION */
+    .videos-track {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.5rem;
+      align-items: center;
+      gap: 1.35rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 1.1rem 1.4rem 1.4rem;
+      scrollbar-width: thin;
     }
 
-    .delete-btn {
-      background: #fee2e2;
-      border: none;
-      color: #b91c1c;
-      font-size: 0.76rem;
-      padding: 0.25rem 0.5rem;
-      border-radius: 6px;
+    .video-card {
+      flex: 0 0 290px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
       cursor: pointer;
-      font-weight: 700;
-      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* FLOATING / BACKGROUND EDITABLE TEXT BOX ON IMAGE CLICK */
-    .photo-note-drawer {
-      display: none;
-      margin-top: 1rem;
-      padding: 1rem;
-      background: #f8fafc;
-      border: 1px solid var(--primary);
-      border-radius: 10px;
+    .video-card.center-active {
+      transform: scale(1.07);
+      border-color: var(--primary);
+      box-shadow: 0 12px 26px rgba(15, 118, 110, 0.2);
+      z-index: 3;
     }
 
-    .photo-note-drawer.open {
+    .video-card:hover {
+      transform: scale(1.07);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
+      z-index: 4;
+    }
+
+    .video-thumb-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    .video-thumb-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
-    /* REVIEWS */
+    .video-meta-bar {
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: #ffffff;
+    }
+
+    .video-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .video-link-sub {
+      font-size: 0.75rem;
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    /* REVIEWS & STAR RATING SUMMARY */
+    .rating-summary-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .rating-score-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .rating-average-number {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .stars-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .partial-star {
+      position: relative;
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      font-size: 24px;
+      color: var(--star-empty);
+      user-select: none;
+    }
+
+    .partial-star-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      overflow: hidden;
+      color: var(--star-fill);
+      white-space: nowrap;
+    }
+
+    .review-count-badge {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -596,22 +672,6 @@
       justify-content: space-between;
       gap: 0.75rem;
     }
-
-    .owner-toggle-btn {
-      background: transparent;
-      color: #94a3b8;
-      border: 1px solid #334155;
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .owner-toggle-btn:hover,
-    body.owner-mode .owner-toggle-btn {
-      color: #5eead4;
-      border-color: #5eead4;
-    }
   </style>
 </head>
 <body>
@@ -652,28 +712,6 @@
       </div>
 
       <div class="offers-grid" id="offersGrid"></div>
-
-      <!-- OWNER ONLY: ADD NEW OFFER + COPY JSON FOR GITHUB -->
-      <div class="owner-only owner-panel">
-        <form id="offerForm">
-          <div class="form-grid" style="margin-bottom: 0.75rem;">
-            <div>
-              <label for="offerTitle">Offer / News Title</label>
-              <input type="text" id="offerTitle" placeholder="e.g., First Consultation Offer" required />
-            </div>
-            <div>
-              <label for="offerDetails">Offer Details</label>
-              <input type="text" id="offerDetails" placeholder="e.g., Discounted assessment & rehab plan this month" required />
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
-            <button class="btn btn-primary btn-sm" type="submit">Preview Offer Locally</button>
-            <button class="btn btn-sm" type="button" style="border: 1px solid #cbd5e1;" onclick="copyOffersJSON()">Copy offers.json for GitHub</button>
-            <button class="btn btn-sm" type="button" style="border: 1px solid #cbd5e1;" onclick="resetLocalOffers()">Sync from GitHub</button>
-          </div>
-          <div class="status-msg" id="offerStatus"></div>
-        </form>
-      </div>
     </section>
 
     <!-- HERO -->
@@ -688,52 +726,61 @@
       <button class="btn btn-primary" type="button" onclick="openBookingModal()">Make a Booking</button>
     </section>
 
-    <!-- CLINIC PHOTO GALLERY SECTION (NO CENTRAL UPLOAD BOX FOR VISITORS) -->
+    <!-- CLINIC PHOTO GALLERY SECTION -->
     <section class="card-section" id="photos-section">
       <div class="section-header-row">
         <h2>Clinic Photos</h2>
-        <div class="owner-only-inline">
-          <label for="photoUpload" class="btn btn-primary btn-sm" style="margin: 0; cursor: pointer;">
-            + Local Preview Photo
-          </label>
-          <input type="file" id="photoUpload" accept="image/*" multiple style="display: none;" />
-        </div>
       </div>
       <p class="section-subtitle">
-        Explore therapy facilities at The Physio Point. Hover over any photo to zoom or click a photo to view or edit its note.
+        Explore therapy facilities at The Physio Point. Hover over any photo to zoom.
       </p>
 
       <div class="carousel-toolbar">
-        <span id="scrollStatus">Auto-scroll active (pauses on hover)</span>
+        <span id="photoScrollStatus">Auto-scroll active (pauses on hover)</span>
         <div style="display: flex; gap: 0.45rem;">
-          <button class="btn btn-sm" type="button" style="border: 1px solid #cbd5e1;" onclick="scrollGallery(-300)">&larr; Prev</button>
-          <button class="btn btn-sm" type="button" style="border: 1px solid #cbd5e1;" onclick="scrollGallery(300)">Next &rarr;</button>
-          <button class="btn btn-sm" type="button" style="border: 1px solid #cbd5e1;" id="toggleScrollBtn" onclick="toggleAutoScroll()">Pause Auto-Scroll</button>
+          <button class="btn btn-sm" type="button" onclick="scrollGallery(-300)">&larr; Prev</button>
+          <button class="btn btn-sm" type="button" onclick="scrollGallery(300)">Next &rarr;</button>
+          <button class="btn btn-sm" type="button" id="togglePhotoScrollBtn" onclick="togglePhotoAutoScroll()">Pause Auto-Scroll</button>
         </div>
       </div>
 
       <div class="gallery-track" id="galleryTrack"></div>
-      <div class="status-msg" id="ownerUploadStatus" aria-live="polite"></div>
+    </section>
 
-      <!-- SMALL EDITABLE TEXT BOX THAT OPENS WHEN AN IMAGE IS CLICKED -->
-      <div class="photo-note-drawer" id="photoNoteDrawer">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-          <strong id="selectedPhotoLabel" style="color: var(--primary-dark); font-size: 0.95rem;">Photo Details</strong>
-          <button class="btn btn-sm" type="button" style="border: 1px solid #cbd5e1;" onclick="closePhotoNoteDrawer()">Close</button>
-        </div>
-        <textarea
-          id="photoNoteInput"
-          placeholder="Write or edit caption / details for this clinic photo..."
-          oninput="handlePhotoNoteChange()"
-        ></textarea>
-        <div class="status-msg" id="photoNoteSavedMsg">Click any photo to open its editable text box.</div>
+    <!-- CLINIC VIDEOS & REELS SECTION -->
+    <section class="card-section" id="videos-section">
+      <div class="section-header-row">
+        <h2>Clinic Videos &amp; Reels</h2>
       </div>
+      <p class="section-subtitle">
+        Videos play sequentially in mute and enlarge when centered. Click anywhere on a video card to open its direct video link, or click Unmute to listen.
+      </p>
+
+      <div class="carousel-toolbar">
+        <span id="videoScrollStatus">Sequential playback &amp; auto-scroll active (muted by default)</span>
+        <div style="display: flex; gap: 0.45rem;">
+          <button class="btn btn-sm" type="button" onclick="stepVideo(-1)">&larr; Prev</button>
+          <button class="btn btn-sm" type="button" onclick="stepVideo(1)">Next &rarr;</button>
+          <button class="btn btn-sm" type="button" id="toggleVideoScrollBtn" onclick="toggleVideoAutoScroll()">Pause Auto-Scroll</button>
+        </div>
+      </div>
+
+      <div class="videos-track" id="videosTrack"></div>
     </section>
 
     <!-- PATIENT REVIEWS SECTION -->
     <section class="card-section" id="reviews-section">
       <h2>Patient Reviews</h2>
       <p class="section-subtitle">Share your experience with Dr. KUMAR AYUSH at The Physio Point.</p>
+
+      <div class="rating-summary-box" id="ratingSummaryBox">
+        <div class="rating-score-group">
+          <span class="rating-average-number" id="reviewAverageValue">0.0</span>
+          <div class="stars-row" id="reviewAverageStars" aria-label="Average star rating"></div>
+          <span style="font-size: 0.85rem; color: var(--muted);">out of 5 stars</span>
+        </div>
+        <span class="review-count-badge" id="reviewTotalCount">0 Reviews</span>
+      </div>
 
       <form id="reviewForm">
         <div class="form-grid">
@@ -833,9 +880,6 @@
 
     <div class="footer-bottom">
       <span>&copy; <span id="year"></span> The Physio Point. All rights reserved.</span>
-      <button class="owner-toggle-btn" type="button" id="ownerToggleBtn" onclick="toggleOwnerMode()">
-        Owner Mode: Off
-      </button>
     </div>
   </footer>
 
@@ -846,7 +890,9 @@
     const GITHUB_REPO = "thephysiopoint2020/the-physio-point";
     const GITHUB_BRANCH = "main";
     const PHOTO_FOLDER_PATH = "clinic photos";
+    const VIDEO_FOLDER_PATH = "clinic videos";
     const OFFERS_FILE_PATH = "offers.json";
+
     const ALLOWED_IMAGE_EXTENSIONS = new Set([
       ".jpg",
       ".jpeg",
@@ -857,6 +903,15 @@
       ".bmp",
       ".svg"
     ]);
+
+    const ALLOWED_VIDEO_EXTENSIONS = new Set([
+      ".mp4",
+      ".webm",
+      ".ogg",
+      ".mov",
+      ".m4v"
+    ]);
+
     const AUTO_RESCAN_INTERVAL_MS = 60000;
 
     const googleBookingFrame = document.getElementById("googleBookingFrame");
@@ -876,40 +931,43 @@
       }[m]));
     }
 
-    // OWNER MODE (PIN: 49431)
-    const OWNER_MODE_KEY = "physio_point_owner_mode_v1";
-    let isOwnerMode = localStorage.getItem(OWNER_MODE_KEY) === "true";
-
-    function applyOwnerMode() {
-      document.body.classList.toggle("owner-mode", isOwnerMode);
-      const btn = document.getElementById("ownerToggleBtn");
-      btn.textContent = isOwnerMode ? "Owner Mode: On" : "Owner Mode: Off";
-      const noteInput = document.getElementById("photoNoteInput");
-      if (noteInput) {
-        noteInput.readOnly = !isOwnerMode;
-      }
-      renderOffers();
-      renderPhotos();
+    function hasExtension(fileName, allowedSet) {
+      const lower = String(fileName || "").toLowerCase().trim();
+      const dotIndex = lower.lastIndexOf(".");
+      if (dotIndex <= 0) return false;
+      return allowedSet.has(lower.slice(dotIndex));
     }
 
-    function toggleOwnerMode() {
-      if (!isOwnerMode) {
-        const entered = prompt("Enter Owner PIN to enable editing, uploading, and deleting:");
-        if (entered === null) return;
-        if (entered.trim() !== "49431") {
-          alert("Incorrect Owner PIN.");
-          return;
+    function buildEncodedRelativePath(folderPath, fileName) {
+      const cleanFolder = String(folderPath || "").replace(/^\/+|\/+$/g, "");
+      const parts = [];
+      if (cleanFolder) {
+        for (const seg of cleanFolder.split("/")) {
+          if (seg) parts.push(encodeURIComponent(seg));
         }
-        isOwnerMode = true;
-      } else {
-        isOwnerMode = false;
       }
-      localStorage.setItem(OWNER_MODE_KEY, String(isOwnerMode));
-      applyOwnerMode();
+      parts.push(encodeURIComponent(fileName));
+      return parts.join("/");
     }
 
-    // NEWS & OFFERS SECTION (loads offers.json from GitHub for all visitors)
-    const OFFERS_STORAGE_KEY = "physio_point_offers_v1";
+    async function fetchFolderItems(folderPath) {
+      if (!GITHUB_REPO || window.location.protocol === "file:") return null;
+      const cleanFolder = String(folderPath || "").replace(/^\/+|\/+$/g, "");
+      const encodedFolderPath = cleanFolder
+        ? cleanFolder.split("/").filter(Boolean).map(encodeURIComponent).join("/")
+        : "";
+      const apiBase = encodedFolderPath
+        ? `https://api.github.com/repos/${GITHUB_REPO}/contents/${encodedFolderPath}`
+        : `https://api.github.com/repos/${GITHUB_REPO}/contents`;
+      const apiUrl = `${apiBase}?ref=${encodeURIComponent(GITHUB_BRANCH)}&_=${Date.now()}`;
+
+      const res = await fetch(apiUrl, { cache: "no-store" });
+      if (!res.ok) return null;
+      const items = await res.json();
+      return Array.isArray(items) ? items : null;
+    }
+
+    // NEWS & OFFERS SECTION (loads offers.json from GitHub)
     const defaultOffers = [
       {
         title: "Orthopedic & Post-Injury Assessment",
@@ -920,24 +978,26 @@
         details: "Targeted physiotherapy sessions for spine mobility, posture correction, and long-term relief."
       }
     ];
+    let currentOffers = [...defaultOffers];
 
-    let remoteOffers = null;
-
-    function getActiveOffers() {
-      try {
-        const localRaw = localStorage.getItem(OFFERS_STORAGE_KEY);
-        if (localRaw !== null) {
-          return JSON.parse(localRaw);
-        }
-      } catch {}
-      if (Array.isArray(remoteOffers)) {
-        return remoteOffers;
+    function renderOffers() {
+      const grid = document.getElementById("offersGrid");
+      grid.innerHTML = "";
+      if (!currentOffers.length) {
+        grid.innerHTML = '<div class="offer-card"><p class="offer-desc">No special offers announced right now. Call 9771092020 for appointments.</p></div>';
+        return;
       }
-      return defaultOffers;
-    }
-
-    function saveLocalOffers(offers) {
-      localStorage.setItem(OFFERS_STORAGE_KEY, JSON.stringify(offers));
+      currentOffers.forEach((offer) => {
+        const card = document.createElement("div");
+        card.className = "offer-card";
+        card.innerHTML = `
+          <div>
+            <div class="offer-title">${escapeHTML(offer.title)}</div>
+            <p class="offer-desc">${escapeHTML(offer.details)}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
     }
 
     async function loadOffersFromRepo() {
@@ -947,83 +1007,15 @@
         if (!res.ok) return;
         const data = await res.json();
         if (!Array.isArray(data)) return;
-        remoteOffers = data.filter((item) => item && (item.title || item.details)).map((item) => ({
-          title: String(item.title || ""),
-          details: String(item.details || "")
-        }));
+        currentOffers = data
+          .filter((item) => item && (item.title || item.details))
+          .map((item) => ({
+            title: String(item.title || ""),
+            details: String(item.details || "")
+          }));
         renderOffers();
-      } catch {
-        // Keep fallback offers if offers.json hasn't been created yet
-      }
+      } catch {}
     }
-
-    function renderOffers() {
-      const grid = document.getElementById("offersGrid");
-      const offers = getActiveOffers();
-      grid.innerHTML = "";
-
-      if (!offers.length) {
-        grid.innerHTML = '<div class="offer-card"><p class="offer-desc">No special offers announced right now. Call 9771092020 for appointments.</p></div>';
-        return;
-      }
-
-      offers.forEach((offer, idx) => {
-        const card = document.createElement("div");
-        card.className = "offer-card";
-        card.innerHTML = `
-          <div>
-            <div class="offer-title">${escapeHTML(offer.title)}</div>
-            <p class="offer-desc">${escapeHTML(offer.details)}</p>
-          </div>
-          <div class="offer-actions">
-            <button class="delete-btn" type="button" onclick="deleteOffer(${idx})">Delete</button>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function deleteOffer(idx) {
-      if (!isOwnerMode) return;
-      const offers = [...getActiveOffers()];
-      offers.splice(idx, 1);
-      saveLocalOffers(offers);
-      renderOffers();
-      document.getElementById("offerStatus").textContent = "Updated local preview. Click 'Copy offers.json for GitHub' and paste into offers.json to publish to everyone.";
-    }
-
-    function resetLocalOffers() {
-      localStorage.removeItem(OFFERS_STORAGE_KEY);
-      loadOffersFromRepo();
-      renderOffers();
-      document.getElementById("offerStatus").textContent = "Synced with offers.json from GitHub.";
-    }
-
-    async function copyOffersJSON() {
-      const jsonText = JSON.stringify(getActiveOffers(), null, 2);
-      try {
-        await navigator.clipboard.writeText(jsonText);
-        document.getElementById("offerStatus").textContent = "Copied! Open offers.json on GitHub, paste, and click Commit changes.";
-      } catch {
-        prompt("Copy this text and paste it into offers.json on GitHub:", jsonText);
-      }
-    }
-
-    document.getElementById("offerForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!isOwnerMode) return;
-      const title = document.getElementById("offerTitle").value.trim();
-      const details = document.getElementById("offerDetails").value.trim();
-      if (!title || !details) return;
-
-      const offers = [...getActiveOffers()];
-      offers.unshift({ title, details });
-      saveLocalOffers(offers);
-      renderOffers();
-
-      document.getElementById("offerStatus").textContent = "Added to local preview. Click 'Copy offers.json for GitHub' and paste into offers.json to publish for all visitors.";
-      e.target.reset();
-    });
 
     // Booking modal controls
     const bookingModal = document.getElementById("bookingModal");
@@ -1039,293 +1031,78 @@
       if (e.target === bookingModal) closeBookingModal();
     });
 
-    // AUTOMATIC IMAGE-ONLY FOLDER SCANNER + LOCAL PREVIEW
-    const PHOTO_STORAGE_KEY = "physio_point_photos_v1";
-    const HIDDEN_FOLDER_PHOTOS_KEY = "physio_point_hidden_folder_photos_v1";
+    // CLINIC PHOTOS SCANNER & CAROUSEL
     const galleryTrack = document.getElementById("galleryTrack");
-    const photoUpload = document.getElementById("photoUpload");
-    const ownerUploadStatus = document.getElementById("ownerUploadStatus");
-    const photoNoteDrawer = document.getElementById("photoNoteDrawer");
-    const photoNoteInput = document.getElementById("photoNoteInput");
-    const selectedPhotoLabel = document.getElementById("selectedPhotoLabel");
-    const photoNoteSavedMsg = document.getElementById("photoNoteSavedMsg");
-
     let folderDiscoveredPhotos = [];
-    let scanVersionToken = Date.now();
-    let selectedPhotoIndex = null;
-    let autoScrollEnabled = true;
+    let photoScrollEnabled = true;
     let isHoveringGallery = false;
-    let currentRenderedPhotos = [];
-    let isScanningFolder = false;
-
-    function getLocalPhotos() {
-      try {
-        return JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveLocalPhotos(photos) {
-      localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(photos));
-    }
-
-    function getHiddenFolderSrcs() {
-      try {
-        return JSON.parse(localStorage.getItem(HIDDEN_FOLDER_PHOTOS_KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveHiddenFolderSrcs(srcs) {
-      localStorage.setItem(HIDDEN_FOLDER_PHOTOS_KEY, JSON.stringify(srcs));
-    }
-
-    function hasImageExtension(fileName) {
-      const lower = String(fileName || "").toLowerCase().trim();
-      const dotIndex = lower.lastIndexOf(".");
-      if (dotIndex <= 0) return false;
-      const ext = lower.slice(dotIndex);
-      return ALLOWED_IMAGE_EXTENSIONS.has(ext);
-    }
-
-    function buildEncodedRelativePath(folderPath, fileName) {
-      const cleanFolder = String(folderPath || "").replace(/^\/+|\/+$/g, "");
-      const parts = [];
-      if (cleanFolder) {
-        for (const seg of cleanFolder.split("/")) {
-          if (seg) parts.push(encodeURIComponent(seg));
-        }
-      }
-      parts.push(encodeURIComponent(fileName));
-      return parts.join("/");
-    }
+    let isScanningPhotos = false;
 
     async function loadPhotosFromFolder() {
-      if (!GITHUB_REPO || window.location.protocol === "file:" || isScanningFolder) return;
-      isScanningFolder = true;
-
-      const cleanFolder = String(PHOTO_FOLDER_PATH || "").replace(/^\/+|\/+$/g, "");
-      const encodedFolderPath = cleanFolder
-        ? cleanFolder.split("/").filter(Boolean).map(encodeURIComponent).join("/")
-        : "";
-      const apiBase = encodedFolderPath
-        ? `https://api.github.com/repos/${GITHUB_REPO}/contents/${encodedFolderPath}`
-        : `https://api.github.com/repos/${GITHUB_REPO}/contents`;
-      const apiUrl = `${apiBase}?ref=${encodeURIComponent(GITHUB_BRANCH)}&_=${Date.now()}`;
-
+      if (isScanningPhotos) return;
+      isScanningPhotos = true;
       try {
-        const res = await fetch(apiUrl, { cache: "no-store" });
-        if (!res.ok) return;
-        const items = await res.json();
-        if (!Array.isArray(items)) return;
-
-        const imageItems = items
-          .filter((item) => item && item.type === "file" && hasImageExtension(item.name))
-          .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
-
-        scanVersionToken = Date.now();
-        folderDiscoveredPhotos = imageItems.map((item) => {
-          const relativePath = buildEncodedRelativePath(cleanFolder, item.name);
-          const displayTitle = item.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ").trim() || item.name;
-          return {
-            name: item.name,
-            note: displayTitle,
-            src: `${relativePath}?v=${scanVersionToken}`,
-            rawSrc: relativePath,
-            isFolderPhoto: true
-          };
-        });
-
-        renderPhotos();
-      } catch {
-        // Keep current list on transient network errors
-      } finally {
-        isScanningFolder = false;
-      }
-    }
-
-    function getCombinedPhotos() {
-      const localPhotos = getLocalPhotos();
-      const hiddenFolder = new Set(getHiddenFolderSrcs());
-      const localByRawSrc = new Map(localPhotos.map((p) => [p.rawSrc || p.src, p]));
-
-      const merged = [];
-      folderDiscoveredPhotos.forEach((fPhoto) => {
-        if (hiddenFolder.has(fPhoto.rawSrc)) return;
-        const override = localByRawSrc.get(fPhoto.rawSrc);
-        if (override) {
-          merged.push({
-            ...fPhoto,
-            note: override.note,
-            src: `${fPhoto.rawSrc}?v=${scanVersionToken}`,
-            isFolderPhoto: true
+        const items = await fetchFolderItems(PHOTO_FOLDER_PATH);
+        if (!items) return;
+        const cleanFolder = String(PHOTO_FOLDER_PATH || "").replace(/^\/+|\/+$/g, "");
+        const versionToken = Date.now();
+        folderDiscoveredPhotos = items
+          .filter((item) => item && item.type === "file" && hasExtension(item.name, ALLOWED_IMAGE_EXTENSIONS))
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }))
+          .map((item) => {
+            const relPath = buildEncodedRelativePath(cleanFolder, item.name);
+            const title = item.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ").trim() || item.name;
+            return {
+              name: item.name,
+              title,
+              src: `${relPath}?v=${versionToken}`
+            };
           });
-        } else {
-          merged.push(fPhoto);
-        }
-      });
-
-      localPhotos.forEach((loc) => {
-        const key = loc.rawSrc || loc.src;
-        const alreadyInFolder = folderDiscoveredPhotos.some((f) => f.rawSrc === key);
-        if (!alreadyInFolder) {
-          merged.push({ ...loc, isFolderPhoto: false });
-        }
-      });
-
-      return merged;
+        renderPhotos();
+      } catch {} finally {
+        isScanningPhotos = false;
+      }
     }
 
     function renderPhotos() {
-      currentRenderedPhotos = getCombinedPhotos();
       galleryTrack.innerHTML = "";
-
-      if (!currentRenderedPhotos.length) {
+      if (!folderDiscoveredPhotos.length) {
         const folderLabel = PHOTO_FOLDER_PATH ? `folder "${PHOTO_FOLDER_PATH}"` : "repository root";
         galleryTrack.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem; padding: 0.5rem 0;">No image files found in ${escapeHTML(folderLabel)} yet.</p>`;
         return;
       }
 
-      currentRenderedPhotos.forEach((photo, index) => {
+      folderDiscoveredPhotos.forEach((photo) => {
         const card = document.createElement("div");
         card.className = "photo-card";
-        card.onclick = () => openPhotoNoteDrawer(index);
-
-        const deleteControl = isOwnerMode
-          ? `<button class="delete-btn" type="button" onclick="event.stopPropagation(); deletePhoto(${index})">Delete</button>`
-          : "";
-
         card.innerHTML = `
           <div class="photo-img-wrap">
-            <img src="${escapeHTML(photo.src)}" alt="${escapeHTML(photo.name)}" />
+            <img src="${escapeHTML(photo.src)}" alt="${escapeHTML(photo.name)}" loading="lazy" />
           </div>
-          <div class="photo-caption">
-            <div>
-              <div style="font-weight: 600;">${escapeHTML(photo.note || photo.name)}</div>
-            </div>
-            ${deleteControl}
-          </div>
+          <div class="photo-caption">${escapeHTML(photo.title)}</div>
         `;
         galleryTrack.appendChild(card);
       });
     }
 
-    function openPhotoNoteDrawer(index) {
-      const photo = currentRenderedPhotos[index];
-      if (!photo) return;
-      selectedPhotoIndex = index;
-      selectedPhotoLabel.textContent = `Photo: ${photo.name}`;
-      photoNoteInput.value = photo.note || "";
-      photoNoteInput.readOnly = !isOwnerMode;
-      photoNoteSavedMsg.textContent = isOwnerMode
-        ? "Editing in background — changes save automatically."
-        : "Turn on Owner Mode in the footer to edit photo notes.";
-      photoNoteDrawer.classList.add("open");
-    }
-
-    function closePhotoNoteDrawer() {
-      photoNoteDrawer.classList.remove("open");
-      selectedPhotoIndex = null;
-    }
-
-    function handlePhotoNoteChange() {
-      if (!isOwnerMode || selectedPhotoIndex === null) return;
-      const target = currentRenderedPhotos[selectedPhotoIndex];
-      if (!target) return;
-
-      const key = target.rawSrc || target.src;
-      const localPhotos = getLocalPhotos();
-      const existingIdx = localPhotos.findIndex((p) => (p.rawSrc || p.src) === key);
-      const updatedEntry = {
-        name: target.name,
-        note: photoNoteInput.value,
-        src: target.src,
-        rawSrc: key
-      };
-
-      if (existingIdx >= 0) {
-        localPhotos[existingIdx] = { ...localPhotos[existingIdx], note: photoNoteInput.value };
-      } else {
-        localPhotos.unshift(updatedEntry);
-      }
-
-      saveLocalPhotos(localPhotos);
-      renderPhotos();
-      photoNoteSavedMsg.textContent = "Saved.";
-    }
-
-    function deletePhoto(index) {
-      if (!isOwnerMode) return;
-      const target = currentRenderedPhotos[index];
-      if (!target) return;
-
-      const key = target.rawSrc || target.src;
-      const localPhotos = getLocalPhotos().filter((p) => (p.rawSrc || p.src) !== key);
-      saveLocalPhotos(localPhotos);
-
-      if (target.isFolderPhoto && target.rawSrc) {
-        const hidden = new Set(getHiddenFolderSrcs());
-        hidden.add(target.rawSrc);
-        saveHiddenFolderSrcs(Array.from(hidden));
-      }
-
-      if (selectedPhotoIndex === index) {
-        closePhotoNoteDrawer();
-      }
-      renderPhotos();
-    }
-
-    photoUpload.addEventListener("change", (e) => {
-      if (!isOwnerMode) return;
-      const files = Array.from(e.target.files || []).filter((f) => hasImageExtension(f.name));
-      if (!files.length) {
-        ownerUploadStatus.textContent = "Please choose image files (.jpg, .png, .webp, etc.).";
-        e.target.value = "";
-        return;
-      }
-
-      files.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const localPhotos = getLocalPhotos();
-          localPhotos.unshift({ name: file.name, note: file.name, src: reader.result });
-          saveLocalPhotos(localPhotos);
-          renderPhotos();
-        };
-        reader.readAsDataURL(file);
-      });
-
-      const targetDesc = PHOTO_FOLDER_PATH ? `the "${PHOTO_FOLDER_PATH}" folder` : "the repository root";
-      ownerUploadStatus.textContent = `Added local preview only. Upload image files to ${targetDesc} on GitHub for all visitors.`;
-      e.target.value = "";
-    });
-
     function scrollGallery(offset) {
       galleryTrack.scrollBy({ left: offset, behavior: "smooth" });
     }
 
-    function toggleAutoScroll() {
-      autoScrollEnabled = !autoScrollEnabled;
-      document.getElementById("toggleScrollBtn").textContent = autoScrollEnabled ? "Pause Auto-Scroll" : "Resume Auto-Scroll";
-      document.getElementById("scrollStatus").textContent = autoScrollEnabled
+    function togglePhotoAutoScroll() {
+      photoScrollEnabled = !photoScrollEnabled;
+      document.getElementById("togglePhotoScrollBtn").textContent = photoScrollEnabled ? "Pause Auto-Scroll" : "Resume Auto-Scroll";
+      document.getElementById("photoScrollStatus").textContent = photoScrollEnabled
         ? "Auto-scroll active (pauses on hover)"
         : "Auto-scroll paused";
     }
 
-    galleryTrack.addEventListener("mouseenter", () => {
-      isHoveringGallery = true;
-    });
-
-    galleryTrack.addEventListener("mouseleave", () => {
-      isHoveringGallery = false;
-    });
+    galleryTrack.addEventListener("mouseenter", () => { isHoveringGallery = true; });
+    galleryTrack.addEventListener("mouseleave", () => { isHoveringGallery = false; });
 
     setInterval(() => {
-      if (!autoScrollEnabled || isHoveringGallery) return;
+      if (!photoScrollEnabled || isHoveringGallery) return;
       if (galleryTrack.scrollWidth <= galleryTrack.clientWidth + 4) return;
-
       if (galleryTrack.scrollLeft + galleryTrack.clientWidth >= galleryTrack.scrollWidth - 8) {
         galleryTrack.scrollTo({ left: 0, behavior: "smooth" });
       } else {
@@ -1333,28 +1110,229 @@
       }
     }, 3500);
 
-    // Re-scan folder and offers automatically when tab becomes active or periodically
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") {
-        loadPhotosFromFolder();
-        loadOffersFromRepo();
-      }
-    });
-    window.addEventListener("focus", () => {
-      loadPhotosFromFolder();
-      loadOffersFromRepo();
-    });
-    setInterval(() => {
-      if (document.visibilityState === "visible") {
-        loadPhotosFromFolder();
-        loadOffersFromRepo();
-      }
-    }, AUTO_RESCAN_INTERVAL_MS);
+    // CLINIC VIDEOS & REELS SCANNER + SEQUENTIAL PLAYBACK + ZOOM
+    const videosTrack = document.getElementById("videosTrack");
+    let discoveredVideos = [];
+    let activeVideoIndex = 0;
+    let isHoveringVideo = false;
+    let isAnyVideoUnmuted = false;
+    let videoManualPause = false;
+    let isScanningVideos = false;
 
-    // Patient reviews (stored in browser localStorage)
+    function isVideoAutoAdvanceAllowed() {
+      return !videoManualPause && !isHoveringVideo && !isAnyVideoUnmuted;
+    }
+
+    function updateVideoScrollStatus() {
+      const statusEl = document.getElementById("videoScrollStatus");
+      const toggleBtn = document.getElementById("toggleVideoScrollBtn");
+      toggleBtn.textContent = videoManualPause ? "Resume Auto-Scroll" : "Pause Auto-Scroll";
+
+      if (videoManualPause) {
+        statusEl.textContent = "Auto-scroll paused";
+      } else if (isAnyVideoUnmuted) {
+        statusEl.textContent = "Auto-scroll paused while video is unmuted";
+      } else if (isHoveringVideo) {
+        statusEl.textContent = "Auto-scroll paused on hover";
+      } else {
+        statusEl.textContent = "Sequential playback & auto-scroll active (muted by default)";
+      }
+    }
+
+    function toggleVideoAutoScroll() {
+      videoManualPause = !videoManualPause;
+      if (!videoManualPause && isVideoAutoAdvanceAllowed()) {
+        playVideoAt(activeVideoIndex, true);
+      }
+      updateVideoScrollStatus();
+    }
+
+    function centerCardInTrack(card) {
+      if (!card) return;
+      const targetScroll = card.offsetLeft - (videosTrack.clientWidth - card.offsetWidth) / 2;
+      videosTrack.scrollTo({
+        left: Math.max(0, targetScroll),
+        behavior: "smooth"
+      });
+    }
+
+    function playVideoAt(index, shouldScrollIntoView = true) {
+      if (!discoveredVideos.length) return;
+      const safeIndex = ((index % discoveredVideos.length) + discoveredVideos.length) % discoveredVideos.length;
+      activeVideoIndex = safeIndex;
+
+      const cards = Array.from(videosTrack.querySelectorAll(".video-card"));
+      cards.forEach((card, idx) => {
+        const isCurrent = idx === safeIndex;
+        card.classList.toggle("center-active", isCurrent);
+        const vid = card.querySelector("video");
+        if (vid) {
+          if (isCurrent) {
+            vid.muted = !isAnyVideoUnmuted ? true : vid.muted;
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+            vid.currentTime = 0;
+            vid.muted = true;
+            const btn = card.querySelector(".mute-toggle-btn");
+            if (btn) btn.textContent = "Unmute";
+          }
+        }
+      });
+
+      if (shouldScrollIntoView && cards[safeIndex]) {
+        centerCardInTrack(cards[safeIndex]);
+      }
+    }
+
+    function stepVideo(delta) {
+      if (!discoveredVideos.length) return;
+      playVideoAt(activeVideoIndex + delta, true);
+    }
+
+    function toggleCardMute(event, index) {
+      event.stopPropagation();
+      const cards = Array.from(videosTrack.querySelectorAll(".video-card"));
+      const targetCard = cards[index];
+      const targetVid = targetCard ? targetCard.querySelector("video") : null;
+      if (!targetVid) return;
+
+      const nextUnmuted = targetVid.muted;
+      cards.forEach((c, idx) => {
+        const v = c.querySelector("video");
+        const b = c.querySelector(".mute-toggle-btn");
+        if (v) {
+          if (idx === index && nextUnmuted) {
+            v.muted = false;
+            v.play().catch(() => {});
+            if (b) b.textContent = "Mute";
+          } else {
+            v.muted = true;
+            if (b) b.textContent = "Unmute";
+          }
+        }
+      });
+
+      isAnyVideoUnmuted = nextUnmuted;
+      if (nextUnmuted) {
+        activeVideoIndex = index;
+        cards.forEach((c, idx) => c.classList.toggle("center-active", idx === index));
+        centerCardInTrack(targetCard);
+      }
+      updateVideoScrollStatus();
+    }
+
+    function renderVideos() {
+      videosTrack.innerHTML = "";
+      isAnyVideoUnmuted = false;
+
+      if (!discoveredVideos.length) {
+        const folderLabel = VIDEO_FOLDER_PATH ? `folder "${VIDEO_FOLDER_PATH}"` : "repository root";
+        videosTrack.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem; padding: 0.5rem 0;">No video files found in ${escapeHTML(folderLabel)} yet.</p>`;
+        updateVideoScrollStatus();
+        return;
+      }
+
+      discoveredVideos.forEach((vidItem, idx) => {
+        const card = document.createElement("div");
+        card.className = "video-card";
+        card.title = `Open video link: ${vidItem.name}`;
+        card.onclick = () => {
+          window.open(vidItem.href, "_blank", "noopener,noreferrer");
+        };
+
+        card.addEventListener("mouseenter", () => {
+          isHoveringVideo = true;
+          updateVideoScrollStatus();
+        });
+
+        card.addEventListener("mouseleave", () => {
+          isHoveringVideo = false;
+          updateVideoScrollStatus();
+        });
+
+        card.innerHTML = `
+          <div class="video-thumb-wrap">
+            <video
+              src="${escapeHTML(vidItem.src)}"
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+          <div class="video-meta-bar">
+            <div style="min-width: 0;">
+              <div class="video-title">${escapeHTML(vidItem.title)}</div>
+              <a
+                class="video-link-sub"
+                href="${escapeHTML(vidItem.href)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="event.stopPropagation();"
+              >Open Video Link</a>
+            </div>
+            <button
+              class="btn btn-sm mute-toggle-btn"
+              type="button"
+              onclick="toggleCardMute(event, ${idx})"
+            >Unmute</button>
+          </div>
+        `;
+
+        const videoEl = card.querySelector("video");
+        videoEl.addEventListener("ended", () => {
+          if (isVideoAutoAdvanceAllowed()) {
+            playVideoAt(activeVideoIndex + 1, true);
+          }
+        });
+
+        videosTrack.appendChild(card);
+      });
+
+      playVideoAt(0, false);
+      updateVideoScrollStatus();
+    }
+
+    async function loadVideosFromFolder() {
+      if (isScanningVideos) return;
+      isScanningVideos = true;
+      try {
+        const items = await fetchFolderItems(VIDEO_FOLDER_PATH);
+        if (!items) {
+          renderVideos();
+          return;
+        }
+        const cleanFolder = String(VIDEO_FOLDER_PATH || "").replace(/^\/+|\/+$/g, "");
+        const versionToken = Date.now();
+        discoveredVideos = items
+          .filter((item) => item && item.type === "file" && hasExtension(item.name, ALLOWED_VIDEO_EXTENSIONS))
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }))
+          .map((item) => {
+            const relPath = buildEncodedRelativePath(cleanFolder, item.name);
+            const title = item.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ").trim() || item.name;
+            return {
+              name: item.name,
+              title,
+              href: relPath,
+              src: `${relPath}?v=${versionToken}`
+            };
+          });
+        activeVideoIndex = 0;
+        renderVideos();
+      } catch {
+        renderVideos();
+      } finally {
+        isScanningVideos = false;
+      }
+    }
+
+    // PATIENT REVIEWS + COUNT + PROPORTIONAL DECIMAL STAR RATING
     const REVIEW_STORAGE_KEY = "physio_point_reviews_v1";
     const reviewsList = document.getElementById("reviewsList");
     const reviewForm = document.getElementById("reviewForm");
+    const reviewAverageValue = document.getElementById("reviewAverageValue");
+    const reviewAverageStars = document.getElementById("reviewAverageStars");
+    const reviewTotalCount = document.getElementById("reviewTotalCount");
 
     function getSavedReviews() {
       try {
@@ -1368,21 +1346,60 @@
       localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(reviews));
     }
 
+    function renderFractionalStars(avgScore) {
+      reviewAverageStars.innerHTML = "";
+      const clamped = Math.max(0, Math.min(5, Number(avgScore) || 0));
+
+      for (let i = 1; i <= 5; i++) {
+        const fillFraction = Math.max(0, Math.min(1, clamped - (i - 1)));
+        const fillPercent = Math.round(fillFraction * 100);
+
+        const starWrap = document.createElement("span");
+        starWrap.className = "partial-star";
+        starWrap.setAttribute("aria-hidden", "true");
+        starWrap.innerHTML = `
+          <span>&#9733;</span>
+          <span class="partial-star-fill" style="width: ${fillPercent}%;">&#9733;</span>
+        `;
+        reviewAverageStars.appendChild(starWrap);
+      }
+    }
+
+    function updateReviewSummary(reviews) {
+      const count = reviews.length;
+      reviewTotalCount.textContent = `${count} ${count === 1 ? "Review" : "Reviews"}`;
+
+      if (count === 0) {
+        reviewAverageValue.textContent = "0.0";
+        renderFractionalStars(0);
+        return;
+      }
+
+      const sum = reviews.reduce((acc, item) => acc + (Number(item.rating) || 0), 0);
+      const average = sum / count;
+      reviewAverageValue.textContent = average.toFixed(1);
+      renderFractionalStars(average);
+    }
+
     function renderReviews() {
       const reviews = getSavedReviews();
+      updateReviewSummary(reviews);
       reviewsList.innerHTML = "";
+
       if (reviews.length === 0) {
         reviewsList.innerHTML = '<p style="color: var(--muted); font-size: 0.9rem;">No patient reviews yet. Be the first to leave a review.</p>';
         return;
       }
+
       reviews.forEach((rev) => {
-        const stars = "★".repeat(Number(rev.rating)) + "☆".repeat(5 - Number(rev.rating));
+        const ratingNum = Math.max(1, Math.min(5, Number(rev.rating) || 5));
+        const stars = "★".repeat(ratingNum) + "☆".repeat(5 - ratingNum);
         const item = document.createElement("div");
         item.className = "review-item";
         item.innerHTML = `
           <div class="review-header">
             <span>${escapeHTML(rev.name)}</span>
-            <span class="review-rating">${stars} (${rev.rating}/5)</span>
+            <span class="review-rating">${stars} (${ratingNum}/5)</span>
           </div>
           <p style="font-size: 0.94rem; color: #334155;">${escapeHTML(rev.comment)}</p>
         `;
@@ -1406,11 +1423,30 @@
       reviewForm.reset();
     });
 
+    // Periodic refresh for GitHub folders and offers
+    function refreshGitHubContent() {
+      loadPhotosFromFolder();
+      loadVideosFromFolder();
+      loadOffersFromRepo();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        refreshGitHubContent();
+      }
+    });
+    window.addEventListener("focus", refreshGitHubContent);
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        refreshGitHubContent();
+      }
+    }, AUTO_RESCAN_INTERVAL_MS);
+
     // Initial render
-    applyOwnerMode();
+    renderOffers();
     renderReviews();
-    loadOffersFromRepo();
-    loadPhotosFromFolder();
+    renderVideos();
+    refreshGitHubContent();
   </script>
 </body>
 </html>
